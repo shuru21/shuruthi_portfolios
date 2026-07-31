@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shuruthiga S — Cloud &amp; DevOps Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E1621;
+    --ink-2:#141F2E;
+    --panel:#182333;
+    --line:#28374A;
+    --text:#E9E7DE;
+    --text-dim:#96A3B5;
+    --cyan:#5EEAD4;
+    --amber:#F5A623;
+    --coral:#F2725A;
+    --ok:#5EEAD4;
+    --radius:3px;
+  }
+  *{box-sizing:border-box;}
+  ::selection{background:var(--cyan);color:var(--ink);}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--text);
+    font-family:'Space Grotesk',sans-serif;
+    line-height:1.5;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- pipeline nav ---------- */
+  .pipeline-nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(14,22,33,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .pipeline-nav-inner{
+    max-width:1080px; margin:0 auto;
+    display:flex; align-items:center; gap:0;
+    padding:0 24px;
+    overflow-x:auto;
+  }
+  .pipe-brand{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px; color:var(--text-dim);
+    padding:14px 20px 14px 0;
+    white-space:nowrap;
+    border-right:1px solid var(--line);
+    margin-right:6px;
+  }
+  .pipe-brand b{color:var(--cyan); font-weight:600;}
+  .pipe-stage{
+    display:flex; align-items:center; gap:8px;
+    padding:14px 16px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px; letter-spacing:0.06em;
+    color:var(--text-dim);
+    text-decoration:none;
+    white-space:nowrap;
+    position:relative;
+    transition:color .2s ease;
+  }
+  .pipe-stage:hover{color:var(--text);}
+  .pipe-stage .dot{
+    width:6px; height:6px; border-radius:50%;
+    background:var(--line);
+    box-shadow:0 0 0 3px transparent;
+    transition:background .2s ease, box-shadow .2s ease;
+  }
+  .pipe-stage.is-active{color:var(--cyan);}
+  .pipe-stage.is-active .dot{background:var(--cyan); box-shadow:0 0 0 3px rgba(94,234,212,0.15);}
+  .pipe-connector{width:22px; height:1px; background:var(--line); flex:0 0 auto;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    max-width:1080px; margin:0 auto;
+    padding:96px 24px 72px;
+  }
+  .term{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    color:var(--text-dim);
+    margin-bottom:28px;
+  }
+  .term .prompt{color:var(--cyan);}
+  .term .cursor{
+    display:inline-block; width:7px; height:14px;
+    background:var(--amber);
+    margin-left:2px;
+    animation:blink 1s steps(1) infinite;
+    vertical-align:-2px;
+  }
+  @keyframes blink{50%{opacity:0;}}
+  .hero h1{
+    font-size:clamp(40px,7vw,74px);
+    line-height:0.98;
+    margin:0 0 6px;
+    font-weight:700;
+    letter-spacing:-0.02em;
+  }
+  .hero h1 .last{color:var(--cyan);}
+  .hero .role{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:15px;
+    color:var(--amber);
+    margin:14px 0 22px;
+    letter-spacing:0.02em;
+  }
+  .hero p.lead{
+    max-width:620px;
+    color:var(--text-dim);
+    font-size:16px;
+    margin:0 0 34px;
+  }
+  .hero p.lead b{color:var(--text); font-weight:600;}
+  .envvars{
+    display:flex; flex-wrap:wrap; gap:10px 14px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+  }
+  .envvars a, .envvars span{
+    display:flex; align-items:center; gap:7px;
+    padding:8px 12px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    text-decoration:none;
+    color:var(--text-dim);
+    transition:border-color .2s ease, color .2s ease;
+  }
+  .envvars a:hover{border-color:var(--cyan); color:var(--text);}
+  .envvars .k{color:var(--coral);}
+  .envvars .eq{color:var(--text-dim); opacity:.5;}
+
+  /* ---------- sections ---------- */
+  section.stage{
+    max-width:1080px; margin:0 auto;
+    padding:64px 24px;
+    border-top:1px solid var(--line);
+  }
+  .stage-head{
+    display:flex; align-items:baseline; gap:14px;
+    margin-bottom:40px;
+    flex-wrap:wrap;
+  }
+  .stage-tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px; letter-spacing:0.12em;
+    color:var(--ink);
+    background:var(--cyan);
+    padding:4px 9px;
+    border-radius:var(--radius);
+    font-weight:600;
+  }
+  .stage-head h2{
+    font-size:28px; margin:0;
+    font-weight:600; letter-spacing:-0.01em;
+  }
+  .stage-sub{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    color:var(--text-dim);
+    margin-left:auto;
+  }
+
+  /* build (education) */
+  .edu-item{
+    display:grid; grid-template-columns:120px 1fr; gap:24px;
+    padding:22px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .edu-item:last-child{border-bottom:none;}
+  .edu-item .yr{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px; color:var(--amber);
+    padding-top:2px;
+  }
+  .edu-item h3{margin:0 0 6px; font-size:18px; font-weight:600;}
+  .edu-item .org{color:var(--text-dim); font-size:14px; margin-bottom:10px;}
+  .edu-item .meta{font-size:13.5px; color:var(--text-dim); line-height:1.6;}
+  .edu-item .cgpa{
+    display:inline-block; margin-top:10px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px; color:var(--cyan);
+    border:1px solid var(--line);
+    padding:3px 9px; border-radius:var(--radius);
+  }
+
+  /* test (skills) */
+  .skill-groups{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:14px;
+  }
+  .skill-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px 20px;
+  }
+  .skill-card .check{
+    display:flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px; color:var(--cyan);
+    letter-spacing:0.08em;
+    margin-bottom:10px;
+  }
+  .skill-card .check::before{
+    content:"✓"; display:inline-flex; align-items:center; justify-content:center;
+    width:16px; height:16px; border-radius:50%;
+    background:rgba(94,234,212,0.12); color:var(--cyan); font-size:10px;
+  }
+  .skill-card h4{margin:0 0 8px; font-size:14.5px; font-weight:600;}
+  .skill-card .tags{display:flex; flex-wrap:wrap; gap:6px;}
+  .skill-card .tags span{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px; color:var(--text-dim);
+    background:var(--ink-2);
+    border:1px solid var(--line);
+    padding:3px 8px; border-radius:var(--radius);
+  }
+
+  /* deploy (projects) */
+  .projects{display:flex; flex-direction:column; gap:16px;}
+  .project{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:24px 26px;
+    position:relative;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .project:hover{border-color:var(--cyan); transform:translateY(-2px);}
+  .project-top{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    gap:16px; margin-bottom:12px; flex-wrap:wrap;
+  }
+  .project h3{margin:0; font-size:19px; font-weight:600;}
+  .status{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px; letter-spacing:0.08em;
+    color:var(--cyan);
+    background:rgba(94,234,212,0.1);
+    border:1px solid rgba(94,234,212,0.35);
+    padding:4px 10px; border-radius:20px;
+    white-space:nowrap;
+    display:flex; align-items:center; gap:6px;
+  }
+  .status::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--cyan);}
+  .project ul{
+    margin:0 0 14px; padding-left:18px;
+    color:var(--text-dim); font-size:14px; line-height:1.65;
+  }
+  .project ul li::marker{color:var(--amber);}
+  .project .repo{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px; color:var(--coral);
+    text-decoration:none;
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  .project .repo:hover{color:var(--amber);}
+
+  /* monitor (achievements + internship) */
+  .log{
+    display:flex; flex-direction:column;
+  }
+  .log-entry{
+    display:grid; grid-template-columns:150px 20px 1fr; gap:0;
+    padding:18px 0;
+  }
+  .log-entry .ts{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px; color:var(--text-dim); padding-top:3px;
+  }
+  .log-rail{display:flex; flex-direction:column; align-items:center;}
+  .log-rail .node{width:9px; height:9px; border-radius:50%; background:var(--cyan); margin-top:5px; flex:0 0 auto;}
+  .log-rail .bar{width:1px; flex:1; background:var(--line); margin-top:4px;}
+  .log-entry:last-child .bar{display:none;}
+  .log-body h3{margin:0 0 6px; font-size:16.5px; font-weight:600;}
+  .log-body .org{color:var(--amber); font-family:'IBM Plex Mono',monospace; font-size:12px; margin-bottom:8px;}
+  .log-body p{margin:0; color:var(--text-dim); font-size:14px; line-height:1.6;}
+  .log-body ul{margin:8px 0 0; padding-left:18px; color:var(--text-dim); font-size:14px; line-height:1.7;}
+  .log-body ul li::marker{color:var(--cyan);}
+
+  /* footer */
+  footer{
+    max-width:1080px; margin:0 auto;
+    padding:56px 24px 80px;
+    border-top:1px solid var(--line);
+    text-align:center;
+  }
+  footer .exit{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px; color:var(--text-dim); margin-bottom:18px;
+  }
+  footer h2{font-size:26px; margin:0 0 20px;}
+  footer .envvars{justify-content:center;}
+  footer .copy{
+    margin-top:40px; font-family:'IBM Plex Mono',monospace;
+    font-size:11px; color:var(--text-dim); opacity:.6;
+  }
+
+  :focus-visible{outline:2px solid var(--cyan); outline-offset:2px;}
+
+  @media (max-width:640px){
+    .edu-item{grid-template-columns:1fr;}
+    .log-entry{grid-template-columns:20px 1fr; }
+    .log-entry .ts{grid-column:1/-1; padding-top:0; margin-bottom:4px;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="pipeline-nav">
+  <div class="pipeline-nav-inner">
+    <div class="pipe-brand">pipeline<b>.run()</b></div>
+    <a href="#build" class="pipe-stage" data-stage><span class="dot"></span>BUILD</a>
+    <div class="pipe-connector"></div>
+    <a href="#test" class="pipe-stage" data-stage><span class="dot"></span>TEST</a>
+    <div class="pipe-connector"></div>
+    <a href="#deploy" class="pipe-stage" data-stage><span class="dot"></span>DEPLOY</a>
+    <div class="pipe-connector"></div>
+    <a href="#monitor" class="pipe-stage" data-stage><span class="dot"></span>MONITOR</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="term"><span class="prompt">shuruthiga@devops</span>:~$ whoami<span class="cursor"></span></div>
+  <h1>Shuruthiga S<br>Builds <span class="last">pipelines,</span><br>not just projects.</h1>
+  <div class="role">CLOUD &amp; DEVOPS ENGINEER IN TRAINING — B.E. COMPUTER SCIENCE, 2023–2027</div>
+  <p class="lead">I take applications from a local <b>Dockerfile</b> to a running service on <b>AWS</b> — wiring up Jenkins, Argo CD and Terraform so deployments are automatic, and Kubernetes so they stay up. Currently sharpening Java and OOP fundamentals alongside the cloud tooling.</p>
+  <div class="envvars">
+    <a href="tel:9952494299"><span class="k">PHONE</span><span class="eq">=</span>9952494299</a>
+    <a href="mailto:shuruthigasuresh@gmail.com"><span class="k">EMAIL</span><span class="eq">=</span>shuruthigasuresh@gmail.com</a>
+    <a href="https://www.linkedin.com/in/s-shuruthiga-6b49b8342/" target="_blank" rel="noopener"><span class="k">LINKEDIN</span><span class="eq">=</span>s-shuruthiga</a>
+    <a href="https://github.com/SHURUTHIGA" target="_blank" rel="noopener"><span class="k">GITHUB</span><span class="eq">=</span>SHURUTHIGA</a>
+  </div>
+</header>
+
+<section class="stage" id="build">
+  <div class="stage-head">
+    <span class="stage-tag">01 · BUILD</span>
+    <h2>Education</h2>
+    <span class="stage-sub">compiling the foundation</span>
+  </div>
+
+  <div class="edu-item">
+    <div class="yr">2023 — 2027</div>
+    <div>
+      <h3>B.E. Computer Science and Engineering</h3>
+      <div class="org">Bannari Amman Institute of Technology</div>
+      <div class="meta">Core coursework: Data Structures &amp; Algorithms, Object-Oriented Programming, Operating Systems, Database Management Systems and development.</div>
+      <span class="cgpa">CGPA 7.64 / 10</span>
+    </div>
+  </div>
+
+  <div class="edu-item">
+    <div class="yr">2022 — 2023</div>
+    <div>
+      <h3>Higher Secondary</h3>
+      <div class="org">Maharishi Vidya Mandir</div>
+      <div class="meta">Percentage: 78.3%</div>
+    </div>
+  </div>
+</section>
+
+<section class="stage" id="test">
+  <div class="stage-head">
+    <span class="stage-tag">02 · TEST</span>
+    <h2>Skills</h2>
+    <span class="stage-sub">all checks passing</span>
+  </div>
+
+  <div class="skill-groups">
+    <div class="skill-card">
+      <div class="check">VERIFIED</div>
+      <h4>Programming</h4>
+      <div class="tags"><span>Java</span><span>C</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="check">VERIFIED</div>
+      <h4>Cloud — AWS</h4>
+      <div class="tags"><span>EKS</span><span>ECS</span><span>EC2</span><span>ECR</span><span>IAM</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="check">VERIFIED</div>
+      <h4>DevOps</h4>
+      <div class="tags"><span>Jenkins</span><span>Argo CD</span><span>Terraform</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="check">VERIFIED</div>
+      <h4>Containers</h4>
+      <div class="tags"><span>Docker</span><span>Kubernetes</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="check">VERIFIED</div>
+      <h4>Database</h4>
+      <div class="tags"><span>SQL</span><span>DBMS</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="check">VERIFIED</div>
+      <h4>Tools</h4>
+      <div class="tags"><span>Git</span><span>GitHub</span><span>Figma</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="stage" id="deploy">
+  <div class="stage-head">
+    <span class="stage-tag">03 · DEPLOY</span>
+    <h2>Projects</h2>
+    <span class="stage-sub">shipped &amp; running</span>
+  </div>
+
+  <div class="projects">
+    <div class="project">
+      <div class="project-top">
+        <h3>End-to-End CI/CD Pipeline for Java Application on Amazon EKS</h3>
+        <span class="status">live</span>
+      </div>
+      <ul>
+        <li>Built an end-to-end CI/CD pipeline for a Java app on Amazon EKS.</li>
+        <li>Automated build, Docker image creation, and Kubernetes deployment using Jenkins.</li>
+        <li>Enabled GitOps deployment with Argo CD and managed infrastructure with Terraform on Kubernetes.</li>
+      </ul>
+      <a class="repo" href="https://github.com/SHURUTHIGA/aws-codedeploy-codepipeline" target="_blank" rel="noopener">→ github.com/SHURUTHIGA/aws-codedeploy-codepipeline</a>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <h3>Kural — Civic Engagement &amp; Complaint Management App</h3>
+        <span class="status">live</span>
+      </div>
+      <ul>
+        <li>Designed a citizen-friendly platform to raise, track, and resolve civic issues.</li>
+        <li>Implemented a complaint workflow (Officer → Supervisor → Worker) for transparency.</li>
+        <li>Integrated AI-powered duplicate detection to filter spam complaints.</li>
+        <li>Added volunteer engagement and hotspot detection to drive community participation.</li>
+      </ul>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <h3>AWS Fargate Multi-Container Deployment</h3>
+        <span class="status">live</span>
+      </div>
+      <ul>
+        <li>Created a Docker image for a web application and pushed it to AWS ECR.</li>
+        <li>Deployed the application on AWS ECS Fargate without managing servers.</li>
+        <li>Used an Application Load Balancer to serve the application over the internet.</li>
+      </ul>
+      <a class="repo" href="https://github.com/SHURUTHIGA/aws-fargate-multicontainer-deployment" target="_blank" rel="noopener">→ github.com/SHURUTHIGA/aws-fargate-multicontainer-deployment</a>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <h3>CopBotChatbox</h3>
+        <span class="status">live</span>
+      </div>
+      <ul>
+        <li>Developed a Java-based chatbot system to assist users in reporting incidents.</li>
+        <li>Implemented an AI-based response system for user interaction.</li>
+        <li>Integrated location-based SMS alerts for emergency communication.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="stage" id="monitor">
+  <div class="stage-head">
+    <span class="stage-tag">04 · MONITOR</span>
+    <h2>Achievements &amp; Experience</h2>
+    <span class="stage-sub">activity log</span>
+  </div>
+
+  <div class="log">
+    <div class="log-entry">
+      <div class="ts mono">2026 · FIESTAA</div>
+      <div class="log-rail"><div class="node"></div><div class="bar"></div></div>
+      <div class="log-body">
+        <h3>1st Prize — Paper Presentation</h3>
+        <div class="org">FIESTAA 2026</div>
+        <p>Awarded for presenting "Kural," a civic engagement application built as a personal project.</p>
+      </div>
+    </div>
+
+    <div class="log-entry">
+      <div class="ts mono">AUG 2024</div>
+      <div class="log-rail"><div class="node"></div></div>
+      <div class="log-body">
+        <h3>UI/UX Design Intern</h3>
+        <div class="org">National Small Industries Corporation (NSIC), Chennai</div>
+        <ul>
+          <li>Gained hands-on experience in UI/UX design using Figma.</li>
+          <li>Practiced wireframing, prototyping, and user-centered design techniques.</li>
+          <li>Worked on real-time interface design tasks under professional guidance.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="exit mono">$ echo "let's connect"</div>
+  <h2>Open to internships &amp; entry-level cloud roles</h2>
+  <div class="envvars">
+    <a href="mailto:shuruthigasuresh@gmail.com"><span class="k">EMAIL</span><span class="eq">=</span>shuruthigasuresh@gmail.com</a>
+    <a href="tel:9952494299"><span class="k">PHONE</span><span class="eq">=</span>9952494299</a>
+    <a href="https://www.linkedin.com/in/s-shuruthiga-6b49b8342/" target="_blank" rel="noopener"><span class="k">LINKEDIN</span><span class="eq">=</span>s-shuruthiga</a>
+    <a href="https://github.com/SHURUTHIGA" target="_blank" rel="noopener"><span class="k">GITHUB</span><span class="eq">=</span>SHURUTHIGA</a>
+  </div>
+  <div class="copy">process exited with code 0</div>
+</footer>
+
+<script>
+  // active-stage highlighting on scroll
+  const stages = document.querySelectorAll('.pipe-stage');
+  const sections = document.querySelectorAll('section.stage');
+  const map = new Map();
+  stages.forEach(s => map.set(s.getAttribute('href').slice(1), s));
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const link = map.get(entry.target.id);
+      if(!link) return;
+      if(entry.isIntersecting){
+        stages.forEach(s => s.classList.remove('is-active'));
+        link.classList.add('is-active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+
+  sections.forEach(sec => obs.observe(sec));
+</script>
+
+</body>
+</html>
